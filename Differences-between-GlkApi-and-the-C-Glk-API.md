@@ -19,6 +19,4 @@ glk_request_line_event_uni( mainwin, new Uint32Array( len ), initlen );
 
 The C API version of `glk_fileref_create_by_prompt` is synchronous: you call it, and (from the perspective of your code) immediately get back the response.
 
-The GlkApi version is asynchronous: control will be passed to GlkOte, and once the file reference has been created `VM.resume()` will be called again.
-
-If you are using Quixe or another GiDispa based VM then this difference will probably not affect you. If you are using GlkApi by itself or you want the fref object rather than just the id number which GiDispa provides, then (for now) you will need to use [this modified version of glkapi.js](https://github.com/curiousdannii/glkote/commit/698150d21d80). It adds a fake event and returns the fref object as one of the RefStruct values. For an example of how to use this, see [ifvms.js](https://github.com/curiousdannii/ifvms.js/blob/fb9ed5b5a521cc184ce90187f77692fc961f96a4/src/zvm.js#L107).
+The GlkApi version is asynchronous: control will be passed to GlkOte, and once the file reference has been created `VM.resume` will be called again, with the fref as the first (and only) argument. If the VM uses GiDispa then the fref is also returned through it. The `VM.resume` function must be written such that it can handle being called after either `glk_fileref_create_by_prompt` or `glk_select`.
