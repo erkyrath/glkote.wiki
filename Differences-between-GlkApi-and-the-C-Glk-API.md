@@ -15,6 +15,18 @@ glk_request_line_event_uni( mainwin, Array( len ), initlen );
 glk_request_line_event_uni( mainwin, new Uint32Array( len ), initlen );
 ```
 
+# String functions
+
+String functions like `glk_put_string` go one step further, and need the string array to be pre-converted to a JS string.
+
+```
+void glk_put_string(char *s);
+```
+
+```
+glk_put_string( "string" );
+```
+
 # glk_fileref_create_by_prompt
 
 The C API version of `glk_fileref_create_by_prompt` is synchronous: you call it, and (from the perspective of your code) immediately get back the response.
